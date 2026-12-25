@@ -30,13 +30,25 @@
     <div class="titular"><h1 id="t-escenario"><span data-t="titulo"></span> <span class="neon" data-t="titulo2"></span></h1><p data-t="bajada"></p></div>
     <canvas id="tresd" tabindex="0" role="img"></canvas>
     <div class="estuche" id="plano" hidden><div class="pantalla"><canvas id="lienzo" width="640" height="344" role="img"></canvas></div></div>
+    <div class="mandos">
+    <div class="tiras" id="tiras">
+      <div class="tira" id="tira-encuadre" role="tabpanel" aria-labelledby="ficha-encuadre">
+        <label class="zoom"><span data-t="acercar"></span><input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label></div>
+      <fieldset class="tira muestras" id="tira-filtro" role="tabpanel" aria-labelledby="ficha-filtro"></fieldset>
+      <fieldset class="tira muestras" id="tira-marco" role="tabpanel" aria-labelledby="ficha-marco"></fieldset>
+      <div class="tira" id="tira-texto" role="tabpanel" aria-labelledby="ficha-texto">
+        <label class="campo"><span data-t="tuTexto"></span><input id="texto" type="text" maxlength="28" autocomplete="off"></label>
+        <label class="zoom"><span data-t="tamano"></span><input id="tam" type="range" min="16" max="64" step="1"></label>
+        <fieldset class="colores" id="tintas"><legend data-t="colorTexto"></legend></fieldset></div>
+    </div>
     <div class="controles">
       <label class="boton claro" for="archivo"><svg class="i" aria-hidden="true"><use href="#foto"/></svg><span id="t-archivo"></span></label>
       <input id="archivo" type="file" accept="image/*">
-      <label class="zoom" id="caja-zoom"><span data-t="acercar"></span>
-        <input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+      <div class="fichas" id="fichas" role="tablist"></div>
+      <label class="llave" id="caja-hora"><input id="ver-hora" type="checkbox" role="switch"><span data-t="verHora"></span></label>
       <button class="texto" id="quitar" type="button" data-t="quitar"></button>
       <fieldset class="colores" id="colores"><legend data-t="color"></legend></fieldset>
+    </div>
     </div>
     <p class="ayuda" id="ayuda"></p>
   </section>
@@ -52,14 +64,20 @@
       <p id="mensaje"></p>
       <pre id="orden" hidden></pre>
       <ol class="pasos" id="pasos" hidden></ol>
-      <div class="acepto" id="caja-acepto"><span class="marca-ok" aria-hidden="true"></span><div><p id="t-acepto"></p>
-        <button class="enlace" id="ver-aviso" type="button"><svg class="i" aria-hidden="true"><use href="#libro"/></svg><span id="t-ver-aviso"></span></button></div></div>
+      <ul class="luces" id="luces">
+        <li data-luz="riesgos"><i></i><div><p></p><button class="enlace" id="ver-aviso" type="button"></button></div></li>
+        <li data-luz="conexion"><i></i><div><p></p></div></li>
+        <li data-luz="usb"><i></i><div><p></p></div></li>
+        <li data-luz="copia"><i></i><div><p></p></div></li>
+        <li data-luz="rescate"><i></i><div><label><input id="rescate" type="checkbox"><span></span></label>
+          <a class="enlace" href="rescate.html" target="_blank" data-t="verGuia"></a></div></li>
+      </ul>
       <button class="boton primario" id="accion" type="button"></button>
       <p class="nota" id="nota"></p>
     </section>
     <section class="copias" id="caja-copias" aria-labelledby="t-copias">
       <h2><span class="ficha"><svg class="i" aria-hidden="true"><use href="#capas"/></svg></span><span id="t-copias"></span></h2>
-      <p class="nota" data-t="copiasNota"></p>
+      <p class="nota" id="t-copias-nota"></p>
       <ul id="copias"></ul>
     </section>
   <svg class="olas" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c70-34 130 30 220 6s120-44 180-34v78H0z"/><path d="M0 62c90 24 150-20 230-22s120 26 170 10v40H0z"/></svg>
@@ -73,7 +91,7 @@
       <p id="aviso-intro"></p>
       <ul id="aviso-puntos"></ul>
       <p class="nota" id="aviso-resp"></p>
-      <a href="https://github.com/sJonathan15/budskin/blob/main/docs/RESCATE.md" target="_blank" rel="noreferrer" data-t="guia"></a>
+      <a href="rescate.html" target="_blank" data-t="guia"></a>
     </div>
     <div id="aviso-casillas"></div>
     <p class="nota" id="aviso-registro"></p>

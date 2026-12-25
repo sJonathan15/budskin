@@ -8,9 +8,12 @@ Put your own photo on the screen of your earbud case, from Linux, over USB.
 
 Connect the case, pick a photo, place it and install it. Budskin saves a full copy before every change. When it finishes, it reads the whole memory back to check that only that wallpaper changed.
 
-![Demo: a photo is chosen, placed and installed](docs/demo.gif)
+![Demo: a photo is chosen, edited and installed](docs/demo.gif)
 
 - See your photo on a 3D case you can turn, while the app takes its colour.
+- Edit it right there: crop, filters, frames and text. You can also see what the clock will cover.
+- A set of lights checks the case, the cable, the copy and your rescue. If one is red, nothing is installed.
+- Includes a 3D guide to building the ESP32 rescue.
 - Everything happens on your computer: no accounts, nothing is sent.
 - Available in Spanish and English, with a demo that needs no case.
 
@@ -36,7 +39,7 @@ You need Python 3.10 or newer, `git` and `sg_raw` (package `sg3_utils` on Arch a
 
 ## Use it with your case
 
-1. Read the [rescue guide](docs/RESCATE.md). It is what saves you if something goes wrong.
+1. Read the [rescue guide](docs/RESCATE.md) and have the ESP32 built. It is what saves you if something goes wrong, and the app asks about it before every change.
 2. Give USB access, once: `./instalar.sh --permisos`. Then unplug the case and plug it back in.
 3. Open the app: `./budskin.sh`. The interface is in English and Spanish.
 
@@ -52,11 +55,12 @@ Changing a device's memory can stop it from booting and probably voids its warra
 
 - It can only write to the five wallpaper areas. Firmware, menus and settings are out of its reach.
 - It only writes if it recognises the exact model.
+- It reads the case twice before writing. If the readings differ, the cable cannot be trusted and it does not write.
 - It saves a full copy before every change, in `~/.local/share/budskin/copias`.
 - It compares the whole memory after writing. If it does not match, it puts the previous wallpaper back.
 - If it is cut off halfway, it remembers and offers to repair it.
 
-**Test status (0.1.0):** the format and the writing method were used on real cases with the tools this project grew from. The complete app has only been tested with the simulated case.
+**Test status (0.2.0):** the format and the writing method were used on real cases with the tools this project grew from. The app has read a real case. Installing and restoring from it have only been tested with the simulated case.
 
 Do not share your copies: they contain the manufacturer's firmware and data from your device.
 

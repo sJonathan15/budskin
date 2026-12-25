@@ -62,7 +62,7 @@ body::before { content: ""; position: absolute; inset: 0 auto auto 0; z-index: -
 
 .taller { display: grid; grid-template: "escenario panel" minmax(0, 1fr) "huecos panel" auto / minmax(0, 1fr) 380px; gap: 14px 22px; padding: 0 24px 24px; min-height: 0; }
 
-.escenario { grid-area: escenario; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; min-height: 0; border-radius: 26px; }
+.escenario { grid-area: escenario; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; min-height: 0; border-radius: 26px; }
 .titular { grid-area: 1 / 1; justify-self: start; z-index: 1; padding-left: 6px; pointer-events: none; }
 .titular p { margin-top: 6px; font-size: 17px; color: #d5dcfa; }
 h1 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 800; line-height: 1.08; letter-spacing: -.025em; }
@@ -74,7 +74,30 @@ h1 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 800; line-height: 1.08; l
 .pantalla { position: relative; margin: 31% 14% 0; border: 7px solid #0c0d0f; border-radius: 26px; overflow: hidden; }
 .pantalla canvas { display: block; width: 100%; }
 
-.controles { grid-row: 3; position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; padding: 7px 20px 7px 7px; border: 1px solid var(--linea); border-top-color: rgb(180 196 255 / .45); border-radius: 34px; background: var(--panel); backdrop-filter: blur(18px) saturate(1.5); }
+.mandos { grid-row: 3; position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; max-width: 100%; }
+.controles, .tira { background: var(--panel); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid var(--linea); border-top-color: rgb(180 196 255 / .45); }
+.controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 24px; padding: 7px 20px 7px 7px; border-radius: 34px; }
+.tiras { max-width: 100%; min-width: 0; }
+.tira { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 22px; min-width: 0; margin: 0; padding: 8px 20px; border-radius: 26px; }
+.muestras { flex-wrap: nowrap; justify-content: safe center; gap: 12px; padding: 12px 16px 8px; overflow-x: auto; }
+.muestras label { flex: none; display: grid; gap: 5px; justify-items: center; font-size: 13px; font-weight: 500; cursor: pointer; }
+.muestras input { position: absolute; opacity: 0; pointer-events: none; }
+.muestras canvas { width: 84px; height: 45px; border-radius: 10px; outline: 3px solid transparent; outline-offset: 2px; transition: transform .16s var(--salir); }
+.muestras input:checked + canvas { outline-color: var(--neon); }
+.muestras input:checked ~ span { color: var(--neon); }
+.muestras input:focus-visible + canvas { outline-color: #fff; }
+.muestras label:active canvas { transform: scale(.96); }
+.campo { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.campo input { width: 190px; min-height: 44px; padding: 0 16px; border: 1px solid var(--control); border-radius: 999px; background: rgb(5 9 38 / .7); }
+.fichas { display: flex; gap: 2px; }
+.fichas button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: none; font-weight: 500; cursor: pointer; transition: transform .16s var(--salir), background-color .15s ease; }
+.fichas button[aria-selected=true] { background: rgb(132 156 255 / .24); color: var(--neon); }
+.fichas button:active { transform: scale(.97); }
+.llave { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; cursor: pointer; }
+.llave input { appearance: none; position: relative; width: 44px; height: 26px; border: 2px solid var(--control); border-radius: 999px; transition: background-color .15s ease; }
+.llave input::before { content: ""; position: absolute; inset: 3px auto 3px 3px; width: 16px; border-radius: 50%; background: var(--gris); transition: transform .18s var(--salir); }
+.llave input:checked { background: var(--neon); border-color: var(--neon); }
+.llave input:checked::before { background: #050926; transform: translateX(18px); }
 .controles input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .controles:has(#archivo:focus-visible) label[for=archivo] { outline: 3px solid #fff; outline-offset: 3px; }
 .zoom { display: flex; align-items: center; gap: 10px; font-weight: 500; }
@@ -88,7 +111,7 @@ h1 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 800; line-height: 1.08; l
 .colores label:active input { transform: scale(.9); }
 .blanco { --c: #f2f4fd; } .negro { --c: #1d1f2b; } .rosa { --c: #f58fc0; } .celeste { --c: #62c8f5; }
 .ayuda { grid-row: 4; padding-top: 6px; font-size: 14px; min-height: 27px; text-align: center; color: #d5dcfa; }
-.escenario[inert] :is(.controles, .ayuda) { visibility: hidden; }
+.escenario[inert] :is(.mandos, .ayuda) { visibility: hidden; }
 
 .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 26px; border: 0; border-radius: 999px; font-weight: 600; cursor: pointer; transition: transform .16s var(--salir), filter .15s ease; }
 .boton:active { transform: scale(.97); }
@@ -117,20 +140,36 @@ h1 { font-size: clamp(30px, 3.5vw, 46px); font-weight: 800; line-height: 1.08; l
 
 .panel { grid-area: panel; position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: auto; border: 1px solid transparent; border-radius: 28px;
   background: linear-gradient(#0c1448, #070c30 60%) padding-box, linear-gradient(165deg, var(--neon), rgb(110 130 255 / .3) 35%, rgb(110 130 255 / .3) 70%, var(--neon)) border-box; }
-.panel section { display: grid; gap: 18px; padding: 28px 26px; }
+.panel section { display: grid; gap: 14px; padding: 24px 26px 20px; }
 .panel h2 { gap: 16px; font-size: 21px; }
 #t-accion { font-size: 23px; font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
-.ficha { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; color: var(--neon); background: linear-gradient(150deg, #3450d8, #1a237e); }
+.ficha { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 15px; color: var(--neon); background: linear-gradient(150deg, #3450d8, #1a237e); }
 .ficha .i { width: 27px; height: 27px; }
 #mensaje { color: #dbe2ff; }
 #mensaje.mal { color: var(--mal); }
 .nota { font-size: 14px; color: var(--gris); }
 .nota:empty { display: none; }
 pre { padding: 14px 16px; background: #040720; border: 1px solid var(--linea); border-radius: 14px; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; user-select: all; }
-.acepto { display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 16px 18px 8px; font-size: 14.500px; font-weight: 500; background: var(--panel-2); border: 1px solid var(--linea); border-radius: 20px; }
-.marca-ok, dialog input[type=checkbox] { appearance: none; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--control); border-radius: 50%; }
-.acepto.si .marca-ok, dialog input:checked { background: var(--neon); border-color: var(--neon); }
-.acepto.si .marca-ok::before, dialog input:checked::before { content: ""; width: 7px; height: 12px; margin-top: -3px; border: solid #050926; border-width: 0 2.500px 2.500px 0; transform: rotate(42deg); }
+/* Semáforo: el color nunca va solo, cada luz lleva también su dibujo. */
+.luces { list-style: none; padding: 4px 16px; font-size: 14.500px; font-weight: 500; line-height: 1.35; background: var(--panel-2); border: 1px solid var(--linea); border-radius: 20px; }
+.luces li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 8px 0; }
+.luces li + li { border-top: 1px solid var(--linea); }
+.luces div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; min-height: 24px; }
+.luces i { position: relative; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--control); }
+.luces .verde i { background: var(--bien); border-color: var(--bien); }
+.luces .ambar i { background: #ffc857; border-color: #ffc857; }
+.luces .rojo i { background: var(--mal); border-color: var(--mal); }
+.luces .verde i::before { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #050926; border-width: 0 2.500px 2.500px 0; transform: rotate(42deg); }
+.luces :is(.ambar, .rojo) i::before { content: "!"; position: absolute; inset: 0; display: grid; place-items: center; color: #050926; font: 800 15px/1 Rubik; }
+.luces .rojo p { color: var(--mal); }
+.luces .enlace { min-height: 24px; font-size: 14px; }
+.luces label { display: flex; align-items: center; min-height: 24px; cursor: pointer; }
+/* La casilla del rescate ES su luz: se dibuja encima del círculo. */
+.luces li { position: relative; }
+.luces label input { appearance: none; position: absolute; left: -10px; top: -1px; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+dialog input[type=checkbox] { appearance: none; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--control); border-radius: 50%; }
+dialog input:checked { background: var(--neon); border-color: var(--neon); }
+dialog input:checked::before { content: ""; width: 7px; height: 12px; margin-top: -3px; border: solid #050926; border-width: 0 2.500px 2.500px 0; transform: rotate(42deg); }
 .enlace { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--neon); font-weight: 500; cursor: pointer; }
 .enlace:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -179,6 +218,9 @@ dialog form { display: flex; flex-direction: column; gap: 14px; max-height: calc
   .barra { padding: 0 16px; }
   #tresd { grid-area: 2 / 1; height: min(50vh, 380px); margin-top: 0; }
   .controles { padding: 8px 14px; }
+  .mandos { width: 100%; }
+  .tiras { width: 100%; }
+  .fichas button { padding: 0 11px; }
 }
 @media (max-width: 560px) {
   dialog form { padding: 20px 16px 16px; }
@@ -200,10 +242,10 @@ dialog form { display: flex; flex-direction: column; gap: 14px; max-height: calc
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --panel: #0b1242; --panel-2: #18225e; --linea: #8f9ff0; --gris: #dbe2ff; }
-  .huecos, .controles { backdrop-filter: none; }
+  .huecos, .controles, .tira { backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root, dialog[open], .boton, .pastilla, .hueco span:first-child, .colores input { transition: none; }
+  :root, dialog[open], .boton, .pastilla, .hueco span:first-child, .colores input, .muestras canvas, .fichas button, .llave input, .llave input::before { transition: none; }
   .petalos { display: none; }
   .pasos .ahora::before { animation-duration: 3s; }
 }

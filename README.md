@@ -8,9 +8,12 @@ Pon tu propia foto en la pantalla del estuche de tus audífonos, desde Linux y p
 
 Conectas el estuche, eliges una foto, la acomodas y la instalas. Budskin guarda una copia completa antes de cada cambio y, al terminar, relee toda la memoria para comprobar que solo cambió ese fondo.
 
-![Demostración: se elige una foto, se acomoda y se instala](docs/demo.gif)
+![Demostración: se elige una foto, se edita y se instala](docs/demo.gif)
 
 - Ves tu foto en un estuche 3D que puedes girar, y el color de la app cambia con ella.
+- La editas ahí mismo: encuadre, filtros, marcos y texto. También puedes ver qué parte tapa la hora.
+- Un semáforo revisa el estuche, el cable, la copia y tu rescate. Con una luz en rojo no se instala nada.
+- Trae una guía 3D para armar el rescate con un ESP32.
 - Todo ocurre en tu computadora: no hay cuentas ni se envía nada.
 - Está en español e inglés, y hay una demostración para probarla sin estuche.
 
@@ -36,7 +39,7 @@ Necesitas Python 3.10 o superior, `git` y `sg_raw` (paquete `sg3_utils` en Arch 
 
 ## Usarla con tu estuche
 
-1. Lee la [guía de rescate](docs/RESCATE.md). Es lo que te salva si algo sale mal.
+1. Lee la [guía de rescate](docs/RESCATE.md) y ten armado el ESP32. Es lo que te salva si algo sale mal, y la app te lo pregunta antes de cada cambio.
 2. Da el permiso USB, una sola vez: `./instalar.sh --permisos`. Después desconecta y vuelve a conectar el estuche.
 3. Abre la app: `./budskin.sh`.
 
@@ -52,11 +55,12 @@ Lo que hace Budskin para evitarlo:
 
 - Solo puede escribir en las cinco zonas de fondos. El programa, los menús y los ajustes están fuera de su alcance.
 - Solo escribe si reconoce el modelo exacto.
+- Lee el estuche dos veces antes de escribir. Si las lecturas no son iguales, el cable no es de fiar y no escribe.
 - Guarda una copia completa antes de cada cambio, en `~/.local/share/budskin/copias`.
 - Compara toda la memoria después de escribir. Si no coincide, devuelve el fondo anterior.
 - Si se corta a la mitad, lo recuerda y ofrece repararlo.
 
-**Estado de las pruebas (0.1.0):** el formato y el método de escritura se usaron en estuches reales con las herramientas de las que nació este proyecto. La app completa solo se ha probado con el estuche simulado.
+**Estado de las pruebas (0.2.0):** el formato y el método de escritura se usaron en estuches reales con las herramientas de las que nació este proyecto. La app ya leyó un estuche real. Instalar y restaurar desde ella solo se ha probado con el estuche simulado.
 
 No compartas tus copias: contienen el programa del fabricante y datos de tu aparato.
 

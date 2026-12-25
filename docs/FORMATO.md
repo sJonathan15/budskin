@@ -35,6 +35,8 @@ Los huecos empiezan en `0x3a4000`, `0x3b1000`, `0x3be000`, `0x3cb000` y `0x3d800
 | Fondo | `.res` | 320x172 | `0x92`, ETC2 RGB | 27520 |
 | Miniatura del menú | `.view` | 140x60 | `0x90`, ETC2 RGBA | 8400 |
 
+`watchN.sty` dice dónde va cada elemento de la pantalla de bloqueo. El bloque de la hora mide 172x48 y viene en (80, 75). La app solo lee esa posición, para la vista previa.
+
 Al cambiar una imagen se recalculan, en este orden: datos, entrada, archivo y directorio.
 
 ## Imágenes y textos de los menús

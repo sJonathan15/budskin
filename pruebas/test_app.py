@@ -1,6 +1,7 @@
 """El servidor local solo obedece a su propia página."""
 import http.client
 import io
+import json
 import tempfile
 import threading
 import unittest
@@ -46,6 +47,17 @@ class Servidor(unittest.TestCase):
         self.assertEqual(pedir(f"/api/aceptar?version={AVISO['version']}&idioma=es"), 200)
         self.assertEqual(self.taller.consentimiento()["idioma"], "es")
 
+    def test_el_semaforo_tambien_vale_en_el_servidor(self):
+        self.taller.aceptar(AVISO["version"], "es")
+        self.taller.ejecutar("leer")
+        png = io.BytesIO()
+        Image.new("RGB", (320, 172)).save(png, "PNG")
+        for final in ("", "&rescate=0", "&rescate=si"):
+            estado, datos = self.pedir("POST", f"/api/instalar?hueco=0{final}", png.getvalue(), X_Budskin=self.llave)
+            self.assertEqual((estado, json.loads(datos)["error"]), (409, "falta_rescate"))
+        self.assertEqual(self.est.escrituras, [])
+        self.assertEqual(json.loads(self.pedir("GET", "/api/hora")[1]), [[80, 75]] * 5)
+
     def test_rechaza_peticiones_malas(self):
         self.taller.aceptar(AVISO["version"], "es")
         png = io.BytesIO()
@@ -54,7 +66,7 @@ class Servidor(unittest.TestCase):
         Image.new("RGB", (10, 10)).save(chica, "PNG")
         for ruta, cuerpo in (("hueco=5", png), ("hueco=-1", png),
                              ("hueco=0", chica), ("hueco=0", io.BytesIO(b"no es imagen"))):
-            self.assertIn(self.pedir("POST", f"/api/instalar?{ruta}", cuerpo.getvalue(), X_Budskin=self.llave)[0], (400, 409))
+            self.assertIn(self.pedir("POST", f"/api/instalar?rescate=1&{ruta}", cuerpo.getvalue(), X_Budskin=self.llave)[0], (400, 409))
         self.assertEqual(self.est.escrituras, [])
 
     def test_no_sirve_archivos_de_fuera(self):

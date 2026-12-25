@@ -12,6 +12,7 @@ A write needs all of these, checked in the current session:
 2. The user accepted the risks themselves, in the app or by running `./budskin.sh aceptar` in their own terminal. Consent belongs to the person: if it is missing, show them `AVISO-LEGAL.md` and wait. Never call `/api/aceptar`, type the word, or create `consentimiento.json` for them.
 3. `./budskin.sh estado` shows nothing to repair.
 4. The device has no unexplained fault. A dead touch screen or a failing USB link is diagnosed first.
+5. No light in `./budskin.sh estado` is red, and the user confirms that their rescue ESP32 is ready. That confirmation is theirs too: never type `LISTO` or send `rescate=1` for them.
 
 Hard limits, with what to do instead:
 
@@ -40,7 +41,8 @@ Each step ends when its "Done" is true. Stay read-only until step 6.
 
 ## What the hardware taught us
 
-- The case takes about 30 seconds to come back after a restart, with two `error -110` lines in the kernel log. Wait at least 90 before calling it lost.
+- The case takes 32 to 66 seconds to come back after a restart, with two `error -110` lines in the kernel log. Wait 120 before calling it lost. Those two lines come before the device appears and turn the USB light amber. Errors after it appears turn it red.
+- `journalctl -g` combined with `-n` returns the newest line first.
 - `sg_raw` prints a transport error when it switches to download mode, because the device disconnects. `jluboottool` does the same on `reset`, and its exit code is unreliable. Judge by what you read back.
 - Giving colour and opacity to the root window records (`82 00`) in `JL.sty` caused an endless restart with no USB. Only the ESP32 rescue recovered it. That is why menus and styles sit outside the gate.
 - The settings area moves by itself between `0xee000` and `0xf2000`. Compare fingerprints over `0x0-0xecfff`.

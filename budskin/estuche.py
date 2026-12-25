@@ -1,5 +1,6 @@
 """Hablar con el estuche por USB. `escribir_hueco` es el ÚNICO lugar del proyecto que escribe en él."""
 import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,20 @@ def huella(flash):
     return hashlib.sha256(flash[:FIN_PROGRAMA]).hexdigest()
 
 
+FALLA_USB = re.compile(r"error -\d+|not accepting address|reset \S+ USB device")
+
+
+def fallas_usb(registro, puerto):
+    """(al aparecer, después de aparecer): fallas del aparato conectado en `puerto`, según el registro del kernel."""
+    lineas = [x for x in registro.splitlines() if x.startswith(f"usb {puerto}: ")]
+    visto = max((i for i, x in enumerate(lineas) if "New USB device found" in x), default=None)
+    if visto is None:
+        return None
+    salio = max((i for i, x in enumerate(lineas[:visto]) if "USB disconnect" in x), default=-1)
+    fallas = [i for i, x in enumerate(lineas) if i > salio and FALLA_USB.search(x)]
+    return sum(i < visto for i in fallas), sum(i > visto for i in fallas)
+
+
 def _leer(ruta):
     try:
         return ruta.read_text().strip()
@@ -46,6 +61,11 @@ class Estuche:
                 return Path("/dev") / d.name
         return None
 
+    def _usb(self):
+        """Carpeta del estuche en /sys. Su nombre es el puerto."""
+        return next((d for d in Path("/sys/bus/usb/devices").glob("*")
+                     if (_leer(d / "idVendor"), _leer(d / "idProduct")) in USB), None)
+
     def conexion(self):
         """nada | iniciando | sin_permiso | normal | descarga"""
         for modo, producto in (("normal", "UDISK"), ("descarga", "UBOOT")):
@@ -56,11 +76,25 @@ class Estuche:
                 except OSError:
                     return "sin_permiso"
                 return modo
-        for d in Path("/sys/bus/usb/devices").glob("*"):
-            if (_leer(d / "idVendor"), _leer(d / "idProduct")) in USB:
-                # Sin el módulo `sg` no hay /dev/sgN: falta el paso de permisos.
-                return "iniciando" if Path("/sys/module/sg").exists() else "sin_permiso"
+        if self._usb():
+            # Sin el módulo `sg` no hay /dev/sgN: falta el paso de permisos.
+            return "iniciando" if Path("/sys/module/sg").exists() else "sin_permiso"
         return "nada"
+
+    def revisar_usb(self):
+        """bien | al_aparecer | fallas | sin_dato"""
+        d = self._usb()
+        if not d:
+            return "sin_dato"
+        try:  # sin -n: junto con -g da vuelta el orden
+            r = subprocess.run(["journalctl", "-k", "--no-pager", "-o", "cat", "-g", f"^usb {d.name}: "],
+                               capture_output=True, text=True, timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            return "sin_dato"
+        fallas = fallas_usb(r.stdout, d.name)
+        if fallas is None:
+            return "sin_dato"
+        return "fallas" if fallas[1] else "al_aparecer" if fallas[0] else "bien"
 
     def esperar(self, modo, segundos):
         limite = time.monotonic() + segundos

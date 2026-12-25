@@ -4,6 +4,7 @@ Cada fondo es un directorio JLFS con una textura ETC2 RGB de 320x172 (watchN.res
 miniatura ETC2 RGBA de 140x60 (watchN.view). Todo va sellado con CRC16 (poly 0x1021, init 0).
 Detalle: docs/FORMATO.md
 """
+import re
 import struct
 from binascii import crc_hqx
 
@@ -16,6 +17,7 @@ TAM_HUECO = 0xD000
 HUECOS = (0x3A4000, 0x3B1000, 0x3BE000, 0x3CB000, 0x3D8000)
 ANCHO, ALTO, TAM_IMAGEN = 320, 172, 27520
 MINI_ANCHO, MINI_ALTO, TAM_MINI = 140, 60, 8400
+HORA = (80, 75)  # esquina del bloque de la hora, de 172x48, tal como viene de fábrica
 
 
 class FlashInvalida(Exception):
@@ -86,6 +88,15 @@ def leer_fondo(d, hueco):
     _, pos, _ = _principal(d, hueco)
     crudo = texture2ddecoder.decode_etc2(bytes(d[pos:pos + TAM_IMAGEN]), ANCHO, ALTO)
     return Image.frombytes("RGBA", (ANCHO, ALTO), crudo, "raw", "BGRA").convert("RGB")
+
+
+def hora(d, hueco):
+    """Dónde pone este fondo la hora en la pantalla de bloqueo. Solo sirve para la vista previa."""
+    sty = next((e for e in entradas(d, HUECOS[hueco]) if e[1].endswith(".sty")), None)
+    # Elemento: 1 byte de capa, opacidad 0x64, color, x, y, ancho 172, alto 48.
+    m = sty and re.search(rb"\x64..(....)\xac\0\x30\0", d[sty[2]:sty[2] + sty[3]], re.S)
+    x, y = struct.unpack("<hh", m[1]) if m else HORA
+    return (x, y) if 0 <= x <= ANCHO - 172 and 0 <= y <= ALTO - 48 else HORA
 
 
 def _codificar(img):

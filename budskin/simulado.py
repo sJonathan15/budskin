@@ -49,6 +49,9 @@ class EstucheSimulado(Estuche):
     def conexion(self):
         return self.modo
 
+    def revisar_usb(self):
+        return "bien"
+
     def _exigir_descarga(self):
         time.sleep(self.pausa)
         if self.modo != "descarga":

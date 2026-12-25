@@ -66,12 +66,17 @@ def crear_servidor(taller, puerto=PUERTO, demo=False):
                 pagina = (WEB / "index.html").read_text().replace("%LLAVE%", llave)
                 return self._responder(pagina.encode(), "text/html; charset=utf-8")
             if url.path == "/api/estado":
+                corriendo = taller.trabajo and taller.trabajo["estado"] == "corriendo"
                 return self._responder({
+                    "semaforo": None if corriendo else taller.semaforo(),
                     "conexion": taller.estuche.conexion(), "faltan": taller.estuche.faltantes(),
                     "compatible": taller.compatible(), "copias": taller.lista_copias(),
                     "reparacion": taller.reparacion(), "consentimiento": taller.consentimiento(), "trabajo": taller.trabajo,
                     "marca": taller.actual.stat().st_mtime_ns if taller.actual.exists() else 0,
                     "demo": demo, "version": __version__})
+            if url.path == "/api/hora":
+                flash = taller.actual.read_bytes()
+                return self._responder([fondos.hora(flash, n) for n in range(len(fondos.HUECOS))])
             if partes[:2] == ["api", "fondo"]:
                 return self._png(taller.actual.read_bytes(), partes[2])
             if partes[:2] == ["api", "copia"]:
@@ -100,13 +105,14 @@ def crear_servidor(taller, puerto=PUERTO, demo=False):
                 hueco = int(q["hueco"])
                 if hueco not in range(len(fondos.HUECOS)):
                     raise ValueError("hueco")
+                rescate = q.get("rescate") == "1"
                 if url.path == "/api/instalar":
                     img = Image.open(io.BytesIO(cuerpo), formats=["PNG"])
                     if img.size != (fondos.ANCHO, fondos.ALTO):
                         raise ValueError("la imagen debe medir 320x172")
-                    taller.lanzar("instalar", hueco, img.convert("RGB"))
+                    taller.lanzar("instalar", hueco, img.convert("RGB"), rescate=rescate)
                 else:
-                    taller.lanzar("restaurar", hueco, q["copia"])
+                    taller.lanzar("restaurar", hueco, q["copia"], rescate=rescate)
             else:
                 return self._responder({"error": "no_existe"}, codigo=404)
             self._responder({"ok": True})

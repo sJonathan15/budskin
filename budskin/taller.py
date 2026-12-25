@@ -3,6 +3,8 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import struct
 import threading
 from datetime import datetime
 from pathlib import Path
@@ -33,6 +35,7 @@ class Taller:
         self.actual = self.datos / "actual.bin"        # lo último que se vio en el estuche
         self.pendiente = self.datos / "pendiente.json"  # existe solo mientras hay un fondo a medio escribir
         self.aceptado = self.datos / "consentimiento.json"
+        self._sanas = {}  # nombre de copia -> si pasó la comprobación
         self._ocupado = threading.Lock()
         self.trabajo = None
 
@@ -67,9 +70,44 @@ class Taller:
         guardar(self.aceptado, json.dumps({"version": version, "idioma": idioma, "texto_sha256": hashlib.sha256(texto).hexdigest(),
                                            "fecha": datetime.now().astimezone().isoformat(timespec="seconds")}).encode())
 
-    def _exigir_consentimiento(self):
-        if not self.consentimiento() and not self.pendiente.exists():  # reparar un fondo a medias nunca se bloquea
+    # ---- semáforo ----
+    def _sana(self, nombre):
+        if nombre not in self._sanas:
+            d = self.copia(nombre)
+            try:
+                fondos.verificar(d)
+                self._sanas[nombre] = huella(d) in self.estuche.modelos
+            except (fondos.FlashInvalida, ValueError, IndexError, struct.error):
+                self._sanas[nombre] = False
+        return self._sanas[nombre]
+
+    def semaforo(self):
+        """luz -> (color, motivo). El rojo impide escribir. La luz del rescate la pone la persona, no el programa."""
+        conexion, usb = self.estuche.conexion(), self.estuche.revisar_usb()
+        if not any(self._sana(n) for n in self.lista_copias()):
+            copia = ("rojo", "falta")
+        elif shutil.disk_usage(self.datos).free < 100_000_000:
+            copia = ("rojo", "espacio")
+        else:
+            copia = ("verde", "bien")
+        return {"conexion": ("verde", "bien") if conexion in ("normal", "descarga") else ("rojo", "nada"),
+                "usb": ({"bien": "verde", "fallas": "rojo"}.get(usb, "ambar"), usb), "copia": copia}
+
+    def pide_semaforo(self, tipo):
+        """Reparar nunca se bloquea: ni un fondo a medias, ni un estuche que solo despierta en modo descarga."""
+        if tipo == "leer" or self.pendiente.exists():
+            return False
+        return tipo != "restaurar" or self.estuche.conexion() != "descarga"
+
+    def _exigir(self, tipo, rescate):
+        if not self.consentimiento() and not self.pendiente.exists():
             raise ErrorEstuche("falta_aceptar")
+        if self.pide_semaforo(tipo):
+            rojas = [luz for luz, (color, _) in self.semaforo().items() if color == "rojo"]
+            if rojas:
+                raise ErrorEstuche("semaforo", ", ".join(rojas))
+            if not rescate:
+                raise ErrorEstuche("falta_rescate")
 
     # ---- pasos ----
     def _paso(self, nombre):
@@ -92,6 +130,11 @@ class Taller:
         nombre = self._guardar_copia(flash)
         guardar(self.actual, flash)
         return flash, nombre
+
+    def _exigir_lectura_estable(self, flash):
+        """En modo descarga nada cambia solo: si dos lecturas difieren, el cable o el puerto no es de fiar para escribir."""
+        if not self.pendiente.exists() and self.estuche.leer() != flash:
+            raise ErrorEstuche("lectura_inestable")
 
     def _exigir_modelo(self, flash):
         if huella(flash) not in self.estuche.modelos:
@@ -138,6 +181,7 @@ class Taller:
         flash, copia = self._leer_y_copiar()
         self._paso("revisar")
         self._exigir_modelo(flash)
+        self._exigir_lectura_estable(flash)
         nuevo = fondos.con_fondo(flash, hueco, img)
         self._escribir_verificado(flash, nuevo, hueco, copia)
 
@@ -149,15 +193,20 @@ class Taller:
         flash, copia = self._leer_y_copiar()
         self._paso("revisar")
         self._exigir_modelo(flash)
+        self._exigir_lectura_estable(flash)
         base = fondos.HUECOS[hueco]
         fin = base + fondos.TAM_HUECO
         # La copia de respaldo tras un corte guarda el hueco roto: se conserva la buena como referencia.
         self._escribir_verificado(flash, flash[:base] + origen[base:fin] + flash[fin:], hueco,
                                   nombre if self.pendiente.exists() else copia)
 
-    def ejecutar(self, tipo, *args):
-        """Corre una operación y deja el resultado en self.trabajo. Una a la vez."""
-        self._exigir_consentimiento()
+    def ejecutar(self, tipo, *args, rescate=False):
+        """Corre una operación y deja el resultado en self.trabajo. `rescate`: la persona confirmó que lo tiene listo."""
+        self._exigir(tipo, rescate)
+        return self._correr(tipo, *args)
+
+    def _correr(self, tipo, *args):
+        """Una operación a la vez."""
         if not self._ocupado.acquire(blocking=False):
             raise ErrorEstuche("ocupado")
         self.trabajo = {"tipo": tipo, "paso": "conectar", "estado": "corriendo", "error": "", "detalle": "", "aviso": ""}
@@ -179,9 +228,9 @@ class Taller:
             self._ocupado.release()
         return self.trabajo
 
-    def lanzar(self, tipo, *args):
+    def lanzar(self, tipo, *args, rescate=False):
         """Igual que ejecutar, en segundo plano."""
-        self._exigir_consentimiento()
         if self._ocupado.locked():
             raise ErrorEstuche("ocupado")
-        threading.Thread(target=self.ejecutar, args=(tipo, *args)).start()
+        self._exigir(tipo, rescate)
+        threading.Thread(target=self._correr, args=(tipo, *args)).start()

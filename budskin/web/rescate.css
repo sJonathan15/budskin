@@ -1,0 +1,32 @@
+.guia { display: block; height: 100dvh; min-height: 0; overflow: hidden; --tono: 215; background: #0a1038; }
+.guia::before { display: none; }
+#escena, #rotulos { position: fixed; inset: 0; }
+#escena canvas { display: block; touch-action: none; }
+#rotulos { pointer-events: none; overflow: hidden; }
+#rotulos span { position: absolute; left: 0; top: 0; padding: 4px 10px; border-radius: 9px; background: #fff; color: #0b1033; font-size: 13px; font-weight: 600; white-space: nowrap; transition: opacity .2s; }
+#rotulos .v5 { background: #c5203a; color: #fff; } #rotulos .gnd { background: #05060d; color: #fff; }
+.hoja { position: fixed; inset: 16px auto 16px 16px; width: 410px; display: flex; flex-direction: column; border: 1px solid var(--linea); border-radius: 26px; background: rgb(10 16 62 / .94); }
+.cabeza { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 0; }
+.cabeza .enlace { color: var(--tinta); text-decoration: none; }
+.cuerpo { flex: 1; min-height: 0; overflow: auto; display: grid; grid-auto-rows: max-content; align-content: start; gap: 12px; padding: 12px 24px; outline: 0; }
+.guia h1 { font-size: 28px; font-weight: 700; line-height: 1.15; }
+#lista { display: grid; gap: 10px; padding: 0; list-style: none; counter-reset: n; }
+#lista li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; counter-increment: n; }
+#lista li::before { content: counter(n); width: 26px; height: 26px; border-radius: 50%; background: rgb(132 156 255 / .24); color: var(--neon); font-size: 14px; font-weight: 700; line-height: 26px; text-align: center; }
+.aparte { padding: 12px 16px; border-radius: 14px; font-size: 14.500px; }
+.aparte:empty { display: none; }
+.bien { background: rgb(43 245 176 / .13); color: #b9fbe3; }
+.ojo { background: rgb(255 200 87 / .14); color: #ffe3a8; }
+#punta { width: 100%; height: auto; aspect-ratio: 328 / 118; }
+#contactos text { fill: var(--tinta); font: 600 12px Rubik; text-anchor: middle; }
+.pasos-guia { display: flex; gap: 12px; padding: 14px 20px 18px; border-top: 1px solid var(--linea); }
+.pasos-guia .pastilla { min-height: 50px; padding: 0 20px; }
+.pasos-guia .primario { flex: 1; width: auto; min-height: 50px; }
+@media (max-width: 760px) {
+  .hoja { inset: auto 8px 8px; width: auto; height: 58dvh; }
+  .cuerpo { padding: 12px 18px; }
+  .guia h1 { font-size: 22px; }
+  #rotulos span { font-size: 12px; }
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) { .hoja { background: #0a103e; } }
+@media (prefers-reduced-motion: reduce) { #rotulos span { transition: none; } }

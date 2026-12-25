@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budskin</title>
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="rescate.css">
+<script src="rescate.js" type="module"></script>
+</head>
+<body class="guia">
+<div id="escena" role="img"></div>
+<div id="rotulos" aria-hidden="true"></div>
+<main class="hoja">
+  <div class="cabeza">
+    <a class="enlace" href="/"><img src="marca.svg" alt="" width="32" height="32"><span id="volver"></span></a>
+    <button class="pastilla" id="idioma" type="button"></button>
+  </div>
+  <div class="cuerpo" id="cuerpo" tabindex="-1">
+    <p class="nota" id="cuenta"></p>
+    <h1 id="titulo"></h1>
+    <p id="texto"></p>
+    <svg id="punta" viewBox="0 0 328 118" role="img" hidden>
+      <rect x="4" y="8" width="320" height="76" rx="38" fill="#c3cadf"/><rect x="14" y="18" width="300" height="56" rx="28" fill="#0a0d22"/>
+      <g id="contactos"></g>
+    </svg>
+    <pre id="orden" hidden></pre>
+    <ol id="lista"></ol>
+    <p class="aparte bien" id="bien"></p>
+    <p class="aparte ojo" id="ojo"></p>
+  </div>
+  <nav class="pasos-guia">
+    <button class="pastilla" id="antes" type="button"></button>
+    <button class="boton primario" id="despues" type="button"></button>
+  </nav>
+</main>
+</body>
+</html>

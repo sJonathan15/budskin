@@ -4,9 +4,13 @@
 
 Ve en orden y para cuando funcione.
 
+Esta guía también está en 3D y paso a paso dentro de la app: abre `./budskin.sh` y pulsa **Guía 3D**, junto a la luz del rescate. Funciona sin el estuche.
+
+![Montaje del rescate: PC, cable cortado, protoboard, ESP32 y estuche](guia-rescate.jpg)
+
 ## 1. El estuche enciende, pero algo falla
 
-Desconéctalo, espera 10 segundos y vuelve a conectarlo. Dale 90 segundos: es normal que tarde unos 30 en aparecer. Un táctil congelado se recuperó así.
+Desconéctalo, espera 10 segundos y vuelve a conectarlo. Dale 90 segundos: es normal que tarde entre 30 y 66 en aparecer. Un táctil congelado se recuperó así.
 
 ## 2. El fondo quedó mal
 
@@ -24,8 +28,8 @@ El chip conserva una entrada de emergencia en su memoria fija. Para llegar a ell
 **Necesitas:** un ESP32, un cable USB-C que puedas abrir y un multímetro.
 
 1. Carga `rescate/rescate/rescate.ino` en el ESP32 con el IDE de Arduino.
-2. Identifica los cables con el multímetro. **No te guíes por los colores**: cambian de un cable a otro.
-3. Sin cortar la conexión del estuche con el PC, une en paralelo:
+2. Corta el cable por la mitad, pela las puntas e identifica cada cable con el multímetro. **No te guíes por los colores**: cambian de un cable a otro.
+3. Vuelve a unir cada cable con su otra mitad, para que el estuche siga conectado al PC. A esas uniones agrega en paralelo:
 
    | ESP32 | Cable USB |
    | --- | --- |
@@ -33,7 +37,7 @@ El chip conserva una entrada de emergencia en su memoria fija. Para llegar a ell
    | GPIO 26 | D− |
    | GND | GND |
 
-   No conectes al ESP32 los 5 V del cable del estuche.
+   Si cruzas D+ y D−, el programa prueba también el orden contrario. No conectes al ESP32 los 5 V del cable del estuche.
 4. Deja esta orden esperando en el PC, con tu copia buena y el número del fondo que cambiaste:
 
    ```bash
@@ -46,6 +50,8 @@ El método del ESP32 está probado en un estuche real, con otra herramienta para
 Si la causa fue un cambio hecho con otra herramienta fuera de los fondos, Budskin no lo arregla: hay que devolver esa zona desde tu copia con `jl-uboot-tool`.
 
 ## English summary
+
+The app includes this guide in 3D, step by step and in English: run `./budskin.sh` and press **3D guide**. It works without the case.
 
 1. **It turns on but misbehaves:** unplug, wait 10 seconds, plug back in, allow 90 seconds.
 2. **Bad wallpaper:** press *Repair now* or *Restore* in the app, or run `./budskin.sh restaurar N COPY.bin`.
