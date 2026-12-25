@@ -40,7 +40,7 @@ You need Python 3.10 or newer, `git` and `sg_raw` (package `sg3_utils` on Arch a
 2. Give USB access, once: `./instalar.sh --permisos`. Then unplug the case and plug it back in.
 3. Open the app: `./budskin.sh`. The interface is in English and Spanish.
 
-The case can take about 30 seconds to show up. Its screen is off while it is being copied or written: do not unplug it.
+The case can take over a minute to show up. Its screen is off while it is being copied or written: do not unplug it.
 
 It also works without a window: `./budskin.sh instalar 3 photo.jpg`. All commands: `./budskin.sh --help`.
 

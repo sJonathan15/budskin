@@ -118,7 +118,7 @@ class Estuche:
 
     def reiniciar(self):
         self._jl("reset", segundos=30)
-        return self.esperar("normal", 90)  # tarda unos 30 s en volver
+        return self.esperar("normal", 120)  # medido en un estuche real: de 32 a 66 s
 
     def faltantes(self):
         falta = [] if shutil.which("sg_raw") else ["sg_raw"]

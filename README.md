@@ -40,7 +40,7 @@ Necesitas Python 3.10 o superior, `git` y `sg_raw` (paquete `sg3_utils` en Arch 
 2. Da el permiso USB, una sola vez: `./instalar.sh --permisos`. Después desconecta y vuelve a conectar el estuche.
 3. Abre la app: `./budskin.sh`.
 
-El estuche puede tardar unos 30 segundos en aparecer. Mientras se copia o se escribe, su pantalla está apagada: no lo desconectes.
+El estuche puede tardar más de un minuto en aparecer. Mientras se copia o se escribe, su pantalla está apagada: no lo desconectes.
 
 También funciona sin ventana: `./budskin.sh instalar 3 foto.jpg`. Todas las órdenes: `./budskin.sh --help`.
 
