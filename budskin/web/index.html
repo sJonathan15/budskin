@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="llave" content="%LLAVE%">
+<title>Budskin</title>
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4 3.5 2.5L16 12l4.5 4"/></symbol>
+  <symbol id="capas" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+  <symbol id="libro" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zm0 0v14"/></symbol>
+  <symbol id="destello" viewBox="0 0 24 24"><path d="M11 3c.8 5.2 2.8 7.2 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.8 7.2-2.8 8-8zM19 16v5M16.500 18.500h5"/></symbol>
+</svg>
+<div class="petalos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="barra">
+  <img src="marca.svg" alt="" width="44" height="44">
+  <strong class="nombre">Budskin</strong>
+  <span class="conexion" id="conexion" role="status"></span>
+  <button class="pastilla" id="idioma" type="button"><svg class="i" aria-hidden="true"><use href="#globo"/></svg><span id="t-idioma"></span></button>
+</header>
+
+<main class="taller">
+  <section class="escenario" id="escenario" aria-labelledby="t-escenario">
+    <div class="titular"><h1 id="t-escenario"><span data-t="titulo"></span> <span class="neon" data-t="titulo2"></span></h1><p data-t="bajada"></p></div>
+    <canvas id="tresd" tabindex="0" role="img"></canvas>
+    <div class="estuche" id="plano" hidden><div class="pantalla"><canvas id="lienzo" width="640" height="344" role="img"></canvas></div></div>
+    <div class="controles">
+      <label class="boton claro" for="archivo"><svg class="i" aria-hidden="true"><use href="#foto"/></svg><span id="t-archivo"></span></label>
+      <input id="archivo" type="file" accept="image/*">
+      <label class="zoom" id="caja-zoom"><span data-t="acercar"></span>
+        <input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+      <button class="texto" id="quitar" type="button" data-t="quitar"></button>
+      <fieldset class="colores" id="colores"><legend data-t="color"></legend></fieldset>
+    </div>
+    <p class="ayuda" id="ayuda"></p>
+  </section>
+
+  <section class="huecos" aria-labelledby="t-huecos">
+    <h2><svg class="i" aria-hidden="true"><use href="#destello"/></svg><span id="t-huecos" data-t="huecos"></span></h2>
+    <div class="fila" id="fila" role="radiogroup" aria-labelledby="t-huecos"></div>
+  </section>
+
+  <aside class="panel">
+    <section aria-labelledby="t-accion">
+      <h2><span class="ficha"><svg class="i" aria-hidden="true"><use href="#foto"/></svg></span><span id="t-accion"></span></h2>
+      <p id="mensaje"></p>
+      <pre id="orden" hidden></pre>
+      <ol class="pasos" id="pasos" hidden></ol>
+      <div class="acepto" id="caja-acepto"><span class="marca-ok" aria-hidden="true"></span><div><p id="t-acepto"></p>
+        <button class="enlace" id="ver-aviso" type="button"><svg class="i" aria-hidden="true"><use href="#libro"/></svg><span id="t-ver-aviso"></span></button></div></div>
+      <button class="boton primario" id="accion" type="button"></button>
+      <p class="nota" id="nota"></p>
+    </section>
+    <section class="copias" id="caja-copias" aria-labelledby="t-copias">
+      <h2><span class="ficha"><svg class="i" aria-hidden="true"><use href="#capas"/></svg></span><span id="t-copias"></span></h2>
+      <p class="nota" data-t="copiasNota"></p>
+      <ul id="copias"></ul>
+    </section>
+  <svg class="olas" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c70-34 130 30 220 6s120-44 180-34v78H0z"/><path d="M0 62c90 24 150-20 230-22s120 26 170 10v40H0z"/></svg>
+  </aside>
+</main>
+
+<dialog id="aviso" aria-labelledby="t-aviso">
+  <form method="dialog">
+    <div class="aviso-texto" tabindex="0" role="region" aria-labelledby="t-aviso">
+      <h2 id="t-aviso"></h2>
+      <p id="aviso-intro"></p>
+      <ul id="aviso-puntos"></ul>
+      <p class="nota" id="aviso-resp"></p>
+      <a href="https://github.com/sJonathan15/budskin/blob/main/docs/RESCATE.md" target="_blank" rel="noreferrer" data-t="guia"></a>
+    </div>
+    <div id="aviso-casillas"></div>
+    <p class="nota" id="aviso-registro"></p>
+    <div class="aviso-botones">
+      <button class="pastilla" id="aviso-no" value="no"></button>
+      <button class="boton primario" id="aviso-si" value="si"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

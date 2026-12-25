@@ -1,0 +1,87 @@
+{
+ "version": "2026-12-25",
+ "es": {
+  "titulo": "Antes de tocar tu estuche",
+  "intro": "Budskin cambia la memoria interna de tu estuche con herramientas no oficiales. Puede salir mal, y hay daños que no se arreglan.",
+  "puntos": [
+   [
+    "Puede quedar inservible",
+    "El estuche puede dejar de encender, de cargar o de mostrar imagen, para siempre. Nos pasó al crear esta app: se recuperó con una placa ESP32, y no siempre se puede."
+   ],
+   [
+    "Pierdes la garantía",
+    "Lo normal es que el fabricante o la tienda ya no la respeten."
+   ],
+   [
+    "La copia no es un seguro",
+    "Se guarda una copia completa antes de cada cambio, pero no garantiza que el estuche vuelva a funcionar."
+   ],
+   [
+    "No lo desconectes a mitad",
+    "Un corte de luz o de cable mientras se escribe puede dejarlo dañado."
+   ],
+   [
+    "Cuida la batería",
+    "No lo uses si está hinchado, mojado, golpeado o caliente. Si se calienta, huele o echa humo, desconéctalo aunque esté escribiendo y aléjate."
+   ],
+   [
+    "Solo un modelo está probado",
+    "Funciona con el Busd Pro21. En cualquier otro, la app se niega a escribir."
+   ]
+  ],
+  "responsabilidad": "Budskin es gratis y se entrega tal cual, sin garantía de ningún tipo. La usas por decisión propia y bajo tu riesgo. Hasta donde la ley lo permita, quienes la hicieron no responden por daños, pérdidas ni costos. Esto no te quita los derechos que la ley de tu país no permite quitar. No tiene relación con Busd ni con Jieli.",
+  "casillas": [
+   "Leí los riesgos y acepto que mi estuche puede quedar inservible.",
+   "El estuche es mío o tengo permiso de su dueño, y soy mayor de edad o tengo permiso de mi representante.",
+   "Tengo derecho a usar las imágenes que ponga."
+  ],
+  "aceptar": "Acepto y continúo",
+  "no": "Ahora no",
+  "registro": "Se guarda la fecha solo en esta computadora. No se envía nada.",
+  "consola": "Escribe ACEPTO para aceptar los tres puntos, o solo Enter para salir: ",
+  "palabra": "ACEPTO",
+  "baja": "Baja hasta el final del texto para poder aceptar."
+ },
+ "en": {
+  "titulo": "Before touching your case",
+  "intro": "Budskin changes the internal memory of your case with unofficial tools. It can go wrong, and some damage cannot be repaired.",
+  "puntos": [
+   [
+    "It may stop working for good",
+    "The case may never turn on, charge or show an image again. It happened to us while building this app: an ESP32 board recovered it, and that is not always possible."
+   ],
+   [
+    "You lose the warranty",
+    "The manufacturer or the shop will most likely no longer honour it."
+   ],
+   [
+    "The copy is not insurance",
+    "A full copy is saved before every change, but it does not guarantee that the case will work again."
+   ],
+   [
+    "Do not unplug it halfway",
+    "Losing power or the cable during a write can damage it."
+   ],
+   [
+    "Mind the battery",
+    "Do not use it if it is swollen, wet, dented or hot. If it heats up, smells or smokes, unplug it even during a write and step away."
+   ],
+   [
+    "Only one model is tested",
+    "It works with the Busd Pro21. On any other, the app refuses to write."
+   ]
+  ],
+  "responsabilidad": "Budskin is free and provided as is, without warranty of any kind. You use it by your own choice and at your own risk. To the extent the law allows, its authors are not liable for damage, loss or costs. This does not remove rights that the law of your country does not allow to be removed. It is not related to Busd or Jieli.",
+  "casillas": [
+   "I read the risks and accept that my case may stop working for good.",
+   "The case is mine or I have its owner's permission, and I am of legal age or have my guardian's permission.",
+   "I have the right to use the images I install."
+  ],
+  "aceptar": "Accept and continue",
+  "no": "Not now",
+  "registro": "The date is saved only on this computer. Nothing is sent.",
+  "consola": "Type ACCEPT to agree to the three points, or just Enter to quit: ",
+  "palabra": "ACCEPT",
+  "baja": "Scroll to the end of the text to be able to accept."
+ }
+}
